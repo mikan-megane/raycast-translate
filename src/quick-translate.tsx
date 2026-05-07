@@ -10,7 +10,7 @@ export default function QuickTranslate(): ReactElement {
   const [targetLanguages] = useTargetLanguages();
   const { proxy } = usePreferences();
   const [isShowingDetail, setIsShowingDetail] = useState(true);
-  const [text, setText] = useTextState();
+  const [text] = useTextState();
   const [userInput, setUserInput] = useState("");
 
   const translationSource = userInput || text;

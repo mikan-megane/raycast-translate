@@ -34,12 +34,7 @@ export function QuickTranslateListItem(props: {
   });
 
   if (isLoading) {
-    return (
-      <List.Item
-        title={`${langFrom.name} → ${langTo.name}`}
-        accessories={[{ text: "Translating..." }]}
-      />
-    );
+    return <List.Item title={`${langFrom.name} → ${langTo.name}`} accessories={[{ text: "Translating..." }]} />;
   }
 
   if (!result) {

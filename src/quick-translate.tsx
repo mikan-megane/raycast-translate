@@ -33,8 +33,9 @@ export default function QuickTranslate(): ReactElement {
       isShowingDetail={isShowingDetail}
       searchBarAccessory={<LanguageDropdown />}
     >
-      {debouncedText
-        ? targetLanguages.map((targetLanguage) => (
+      {debouncedText ? (
+        <>
+          {targetLanguages.map((targetLanguage) => (
             <QuickTranslateListItem
               key={targetLanguage}
               debouncedText={debouncedText}
@@ -43,8 +44,14 @@ export default function QuickTranslate(): ReactElement {
               setIsShowingDetail={setIsShowingDetail}
               setIsLoading={(isLoading) => setIsLoading(targetLanguage, isLoading)}
             />
-          ))
-        : null}
+          ))}
+          <List.Item
+            key="original"
+            title="Original"
+            detail={<List.Item.Detail markdown={debouncedText.replace(/\n/g, "  \n")} />}
+          />
+        </>
+      ) : null}
     </List>
   );
 }

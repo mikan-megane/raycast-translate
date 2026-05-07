@@ -36,13 +36,8 @@ export function QuickTranslateListItem(props: {
   if (isLoading) {
     return (
       <List.Item
-        title={`Translating to ${langTo.name}...`}
-        accessories={[
-          {
-            text: langTo.name,
-            tooltip: `${langFrom.name} -> ${langTo.name}`,
-          },
-        ]}
+        title={`${langFrom.name} → ${langTo.name}`}
+        accessories={[{ text: "Translating..." }]}
       />
     );
   }
@@ -59,13 +54,7 @@ export function QuickTranslateListItem(props: {
   return (
     <List.Item
       key={langTo.code}
-      title={result.translatedText.split("\n")[0]}
-      accessories={[
-        {
-          text: `${langFrom.name} → ${langTo.name}`,
-          tooltip: `${langFrom.name} -> ${langTo.name}`,
-        },
-      ]}
+      title={`${langFrom.name} → ${langTo.name}`}
       detail={<List.Item.Detail markdown={translationMarkdown} />}
       actions={
         <ActionPanel>

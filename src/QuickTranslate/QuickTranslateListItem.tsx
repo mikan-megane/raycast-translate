@@ -55,7 +55,6 @@ export function QuickTranslateListItem(props: {
   langFrom = supportedLanguagesByCode[result.langFrom];
 
   const translationMarkdown = result.translatedText.replace(/\n/g, "  \n");
-  const pronunciationMarkdown = result.pronunciationText ? `\n\n---\n\`${result.pronunciationText}\`` : "";
 
   return (
     <List.Item
@@ -63,28 +62,11 @@ export function QuickTranslateListItem(props: {
       title={result.translatedText.split("\n")[0]}
       accessories={[
         {
-          text: langTo.name,
+          text: `${langFrom.name} → ${langTo.name}`,
           tooltip: `${langFrom.name} -> ${langTo.name}`,
         },
       ]}
-      detail={
-        <List.Item.Detail
-          markdown={translationMarkdown + pronunciationMarkdown}
-          metadata={
-            <List.Item.Detail.Metadata>
-              <List.Item.Detail.Metadata.TagList title="Source Language">
-                {props.languageSet.langFrom === "auto" && (
-                  <List.Item.Detail.Metadata.TagList.Item text={supportedLanguagesByCode.auto.name} color={"#FECD57"} />
-                )}
-                <List.Item.Detail.Metadata.TagList.Item text={langFrom.name} color={"#A0D468"} />
-              </List.Item.Detail.Metadata.TagList>
-              <List.Item.Detail.Metadata.TagList title="Target Language">
-                <List.Item.Detail.Metadata.TagList.Item text={langTo.name} color={"#B3A5EF"} />
-              </List.Item.Detail.Metadata.TagList>
-            </List.Item.Detail.Metadata>
-          }
-        />
-      }
+      detail={<List.Item.Detail markdown={translationMarkdown} />}
       actions={
         <ActionPanel>
           <ActionPanel.Section>

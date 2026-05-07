@@ -31,15 +31,18 @@ export const useTextState = () => {
 
   React.useEffect(() => {
     if (preferences.autoInput) {
-      getSelectedText()
-        .then((cbText) => {
-          if (!textRef.current) {
-            setText(cbText ?? "");
-          }
-        })
-        .catch((err) => {
-          console.log("Error:", err);
-        });
+      const timer = setTimeout(() => {
+        getSelectedText()
+          .then((cbText) => {
+            if (!textRef.current) {
+              setText(cbText ?? "");
+            }
+          })
+          .catch((err) => {
+            console.log("Error:", err);
+          });
+      }, 300);
+      return () => clearTimeout(timer);
     }
   }, []);
 

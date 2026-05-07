@@ -11,7 +11,10 @@ export default function QuickTranslate(): ReactElement {
   const { proxy } = usePreferences();
   const [isShowingDetail, setIsShowingDetail] = useState(true);
   const [text, setText] = useTextState();
-  const debouncedText = useDebouncedValue(text, 500).trim();
+  const [userInput, setUserInput] = useState("");
+
+  const translationSource = userInput || text;
+  const debouncedText = useDebouncedValue(translationSource, 500).trim();
 
   const [loadingStates, setLoadingStates] = useState(new Map(targetLanguages.map((lang) => [lang, false])));
 
@@ -23,9 +26,9 @@ export default function QuickTranslate(): ReactElement {
 
   return (
     <List
-      searchBarPlaceholder="Enter text to translate"
-      searchText={text}
-      onSearchTextChange={setText}
+      searchBarPlaceholder={text ? "Leave empty to use selected text" : "Enter text to translate"}
+      searchText={userInput}
+      onSearchTextChange={setUserInput}
       isLoading={isAnyLoading}
       isShowingDetail={isShowingDetail}
       searchBarAccessory={<LanguageDropdown />}

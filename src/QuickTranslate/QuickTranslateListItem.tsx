@@ -54,12 +54,13 @@ export function QuickTranslateListItem(props: {
   // Reassigning langFrom to the detected language in case it was auto-detected
   langFrom = supportedLanguagesByCode[result.langFrom];
 
-  const pronunciationMarkdown = result.pronunciationText ? `\`\`\`\n${result.pronunciationText}\n\`\`\`\n\n` : "";
+  const translationMarkdown = result.translatedText.replace(/\n/g, "  \n");
+  const pronunciationMarkdown = result.pronunciationText ? `\n\n---\n\`${result.pronunciationText}\`` : "";
 
   return (
     <List.Item
       key={langTo.code}
-      title={result.translatedText}
+      title={result.translatedText.split("\n")[0]}
       accessories={[
         {
           text: langTo.name,
@@ -68,7 +69,7 @@ export function QuickTranslateListItem(props: {
       ]}
       detail={
         <List.Item.Detail
-          markdown={result.translatedText + "\n\n\n" + pronunciationMarkdown}
+          markdown={translationMarkdown + pronunciationMarkdown}
           metadata={
             <List.Item.Detail.Metadata>
               <List.Item.Detail.Metadata.TagList title="Source Language">

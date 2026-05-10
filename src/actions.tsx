@@ -47,6 +47,20 @@ export const ToggleFullTextAction: React.FC<{
   );
 };
 
+export const ToggleJoinLinesAction: React.FC<{
+  joinLines: boolean;
+  onAction: () => void;
+}> = ({ joinLines, onAction }) => {
+  return (
+    <Action
+      title={joinLines ? "改行を保持" : ".等で改行モード"}
+      icon={Icon.Paragraph}
+      onAction={onAction}
+      shortcut={{ macOS: { modifiers: ["cmd"], key: "j" }, Windows: { modifiers: ["ctrl"], key: "j" } }}
+    />
+  );
+};
+
 export const OpenOnGoogleTranslateWebsiteAction: React.FC<{
   translation: Pick<SimpleTranslateResult, "langFrom" | "langTo">;
   translationText: string;

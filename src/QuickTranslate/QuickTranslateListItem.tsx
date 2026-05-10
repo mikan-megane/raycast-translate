@@ -4,7 +4,12 @@ import { usePromise } from "@raycast/utils";
 import { supportedLanguagesByCode } from "../languages";
 import { simpleTranslate } from "../simple-translate";
 import { LanguageCodeSet } from "../types";
-import { ConfigurableCopyPasteActions, OpenOnGoogleTranslateWebsiteAction, ToggleFullTextAction } from "../actions";
+import {
+  ConfigurableCopyPasteActions,
+  OpenOnGoogleTranslateWebsiteAction,
+  ToggleFullTextAction,
+  ToggleJoinLinesAction,
+} from "../actions";
 
 export function QuickTranslateListItem(props: {
   debouncedText: string;
@@ -12,6 +17,8 @@ export function QuickTranslateListItem(props: {
   isShowingDetail: boolean;
   setIsShowingDetail: (isShowingDetail: boolean) => void;
   setIsLoading: (isLoading: boolean) => void;
+  joinLines: boolean;
+  onToggleJoinLines: () => void;
 }) {
   let langFrom = supportedLanguagesByCode[props.languageSet.langFrom];
   const langTo = supportedLanguagesByCode[props.languageSet.langTo[0]];
@@ -56,6 +63,7 @@ export function QuickTranslateListItem(props: {
           <ActionPanel.Section>
             <ConfigurableCopyPasteActions defaultActionsPrefix="Translation" value={result.translatedText} />
             <ToggleFullTextAction onAction={() => props.setIsShowingDetail(!props.isShowingDetail)} />
+            <ToggleJoinLinesAction joinLines={props.joinLines} onAction={props.onToggleJoinLines} />
             <OpenOnGoogleTranslateWebsiteAction translationText={props.debouncedText} translation={result} />
           </ActionPanel.Section>
         </ActionPanel>

@@ -1,4 +1,4 @@
-import { getPreferenceValues, getSelectedText } from "@raycast/api";
+import { Clipboard, getPreferenceValues, getSelectedText } from "@raycast/api";
 import { useCachedState } from "@raycast/utils";
 import React from "react";
 import { LanguageCode } from "./languages";
@@ -33,13 +33,18 @@ export const useTextState = () => {
     if (preferences.autoInput) {
       const timer = setTimeout(() => {
         getSelectedText()
-          .then((cbText) => {
+          .then(async (cbText) => {
             if (!textRef.current) {
-              setText(cbText ?? "");
+              const source = cbText || (await Clipboard.readText()) || "";
+              setText(source);
             }
           })
-          .catch((err) => {
+          .catch(async (err) => {
             console.log("Error:", err);
+            if (!textRef.current) {
+              const clipText = await Clipboard.readText();
+              if (clipText) setText(clipText);
+            }
           });
       }, 300);
       return () => clearTimeout(timer);
